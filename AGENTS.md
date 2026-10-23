@@ -149,6 +149,18 @@ Check availability rather than assuming this local path exists on every machine.
 
 Use consistent master layouts, typography, colors, spacing, title placement, and margins. Build reusable layouts for service introductions, choices, architecture, demo transitions, and recaps as needed. Favor editable text/shapes and concise diagrams. Keep code and labels readable in a recorded video. Do not shrink text to fit an overcrowded slide.
 
+### Graphics and diagrams
+Include instructional graphics and diagrams wherever they improve understanding; assess this during each lesson's visual planning. Use them to explain architecture, service relationships, request/data/message flows, resource hierarchies, responsibility boundaries, and meaningful comparisons. Avoid decks dominated by bullet lists when a visual would explain the concept more clearly.
+
+Use the supplied azure-service-icons-2026-10-22 folder where applicable. The current asset location is:
+C:/Users/brani/OneDrive/Courses/Microsoft Azure for .NET Developers/azure-service-icons-2026-10-22
+
+Inspect ICON-MANIFEST.csv and README-SOURCE-AND-TERMS.md before selecting assets. Resolve the folder from available project assets on other machines; do not assume this absolute path exists everywhere. Select the correct service icon, retain its proportions and recognizable appearance, and follow the supplied usage and attribution terms. Do not imply a service relationship or capability merely because its icon is available.
+
+Prefer native editable shapes, connectors, and labels around the supplied SVG icons. Use purposeful screenshots or other graphics when they teach something the diagram cannot. Label services and arrows clearly; use consistent visual conventions and enough contrast to remain readable in video. Verify the technical meaning of diagrams against Microsoft Learn. Keep each visual focused; split complex diagrams into stages or slides instead of shrinking them. Avoid decorative clipart and unnecessary visual clutter.
+
+Reveal diagram stages and their associated icons, labels, and connectors through the on-click Fade sequence below, with matching spoken explanations. Describe the planned graphic and its teaching purpose in the lesson's visual plan.
+
 ### Animation contract
 - Embed simple Fade entrance effects in PowerPoint itself.
 - Every instructional point, image, or diagram stage should appear when discussed.
@@ -278,7 +290,7 @@ Before recording-ready delivery verify:
 5. Cost requirements, optional higher-tier path, cleanup/reset.
 6. Video timing and any justified exception.
 7. Complete natural narration with HumanWriting pass and technical recheck.
-8. Readable slides, reveal order, click cues, and stated animation verification.
+8. Purposeful graphics/diagrams where applicable, correct icons and relationships, readable slides, reveal order, click cues, and stated animation verification.
 9. Lab compatibility, learner time, tasks, hints, and solutions where applicable.
 10. Consistent lesson IDs, branches, references, and student resources.
 
