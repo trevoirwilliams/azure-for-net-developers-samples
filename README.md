@@ -1,4 +1,4 @@
-# Microsoft Azure for .NET Developers: Product Catalog API
+# Product Catalog API: Azure App Service starter
 
 Use this branch for the local setup, first App Service deployment, and configuration and logging exercises in **Azure App Service for ASP.NET Core**. The API uses five in-memory products. You don’t need a database or a GitHub Actions workflow to get it running.
 
@@ -6,7 +6,7 @@ Use this branch for the local setup, first App Service deployment, and configura
 
 | Branch | Use it for |
 | --- | --- |
-| `azure-app-service-start` (equivalent starter checkpoint) | Run the starter API, publish it to App Service, and practise configuration and logging. |
+| `azure-app-service-start` (you are here) | Run the starter API, publish it to App Service, and practise configuration and logging. |
 | [`azure-app-service-pipeline-complete`](https://github.com/trevoirwilliams/azure-for-net-developers-samples/tree/azure-app-service-pipeline-complete) | Build and deploy from GitHub Actions to the demo app’s production slot. |
 | [`azure-app-service-complete`](https://github.com/trevoirwilliams/azure-for-net-developers-samples/tree/azure-app-service-complete) | Deploy a candidate to staging and verify it before deciding whether to swap. |
 
@@ -15,7 +15,7 @@ Use this branch for the local setup, first App Service deployment, and configura
 Use a stable .NET 11 SDK in the 11.0.1xx feature band, as specified in [`global.json`](global.json). Open [`ProductCatalog.slnx`](ProductCatalog.slnx) in Visual Studio 2026 (18.12 or later), or run:
 
 ```sh
-git clone --branch main https://github.com/trevoirwilliams/azure-for-net-developers-samples.git
+git clone --branch azure-app-service-start https://github.com/trevoirwilliams/azure-for-net-developers-samples.git
 cd azure-for-net-developers-samples
 dotnet --version
 dotnet run --project ./ProductCatalog.Api.csproj
