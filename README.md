@@ -1,21 +1,21 @@
-# Product Catalogue API: GitHub Actions: deploy to the production slot
+# Product Catalogue API: Deployment slots: verify a staging release
 
-This is the continuous deployment checkpoint for **Azure App Service for ASP.NET Core**. The workflow builds and publishes `ProductCatalog.Api.csproj`, uploads the publish output as an artifact, and deploys it to the **production slot** of the demo web app.
+This checkpoint shows why a successful deployment is not the same as a release that’s ready to promote. The workflow builds release `1.1.0` and deploys it to the **staging slot**. The checked-in candidate returns HTTP 500 from `/health`; leave production on the known-good release.
 
 ## Pick the branch for your lesson
 
 | Branch | Use it for |
 | --- | --- |
 | [`azure-app-service-start`](https://github.com/trevoirwilliams/azure-for-net-developers-samples/tree/azure-app-service-start) | Run the starter API, publish it to App Service, and practise configuration and logging. |
-| `azure-app-service-pipeline-complete` (you are here) | Build and deploy from GitHub Actions to the demo app’s production slot. |
-| [`azure-app-service-complete`](https://github.com/trevoirwilliams/azure-for-net-developers-samples/tree/azure-app-service-complete) | Deploy a candidate to staging and verify it before deciding whether to swap. |
+| [`azure-app-service-pipeline-complete`](https://github.com/trevoirwilliams/azure-for-net-developers-samples/tree/azure-app-service-pipeline-complete) | Build and deploy from GitHub Actions to the demo app’s production slot. |
+| `azure-app-service-complete` (you are here) | Deploy a candidate to staging and verify it before deciding whether to swap. |
 
 ## Run this branch locally
 
 Use a stable .NET 11 SDK in the 11.0.1xx feature band, as specified in [`global.json`](global.json). Open [`ProductCatalog.slnx`](ProductCatalog.slnx) in Visual Studio 2026 (18.12 or later), or run:
 
 ```sh
-git clone --branch azure-app-service-pipeline-complete https://github.com/trevoirwilliams/azure-for-net-developers-samples.git
+git clone --branch azure-app-service-complete https://github.com/trevoirwilliams/azure-for-net-developers-samples.git
 cd azure-for-net-developers-samples
 dotnet --version
 dotnet run --project ./ProductCatalog.Api.csproj
@@ -27,25 +27,26 @@ The local launch profile uses `http://localhost:5080`. Use [`ProductCatalog.Api.
 
 | Request | Expected result on this branch without setting overrides |
 | --- | --- |
-| `GET /api/products` | 503 with the checked-in mode `error`; 200 with five products once the mode is `standard` or `maintenance` |
-| `GET /api/info` | 200; `releaseVersion` is `1.0.0` |
-| `GET /health` | 200, even when the product route returns 503 |
+| `GET /api/products` | 200; six products, including Desk Mat, and `Azure Deployment Slot Demo Store` |
+| `GET /api/info` | 200; `releaseVersion` is `1.1.0` |
+| `GET /health` | 500; `status` is `NOT AVAILABLE` |
 
-## Reproduce the workflow in your own Azure environment
+## Deploy to staging, then decide whether to promote
 
-Open [the production workflow](.github/workflows/azure-app-service-production.yml). It runs on pushes to `azure-app-service-pipeline-complete` and uses GitHub OpenID Connect to sign in to Azure. The target and identity are configured per learner repository; see deployment setup below.
+This branch contains [a staging workflow](.github/workflows/azure-app-service-staging.yml) and also retains the [production workflow](.github/workflows/azure-app-service-production.yml). Their push triggers are different: `azure-app-service-complete` targets `staging`; `azure-app-service-pipeline-complete` targets `Production`. Check the workflow file, branch, and destination slot before deploying. The trigger sends the build to a slot; it does not swap slots.
 
-1. Use a repository you control, a demo App Service app, and a runtime that supports this project. Set up GitHub Actions through Azure Deployment Center or configure federated credentials for your repository and the intended branch. Store the required identifiers in GitHub Actions secrets as shown in the Microsoft walkthrough; never commit credentials.
-2. Inspect the workflow’s branch filter and destination before pushing. It targets **Production** on the named app. For this lesson, that should be the production slot of your **demo** app, not a live workload.
-3. In GitHub Actions, check that both jobs succeeded. Then request the three routes on your demo app’s HTTPS hostname. If `/api/products` returns 503 while `/health` returns 200, check `Catalog__Mode` and look for `CATALOG_MODE_INVALID` in the application logs. Set the App Service setting to `standard` for a healthy baseline, and verify `/api/products` returns 200.
+1. Use your own demo app and a plan that supports deployment slots. Establish a healthy production baseline using the production slot’s HTTPS hostname. Record the response from `/api/info`, `/api/products`, and `/health`.
+2. Configure the staging workflow’s target and Azure federated identity for your own repository and app. Leave the project path explicit in both build and publish. After the workflow succeeds, check the same three routes on the **staging** hostname and confirm production has not changed.
+3. For this checkpoint, the version and product changes confirm the candidate reached staging. The HTTP 500 on `/health` still fails release verification. **Do not swap this candidate.**
+4. To practise swap and rollback, first deploy a healthy candidate to staging and confirm the expected version, product response, and HTTP 200 from `/health`. Review any settings marked as deployment slot settings, then do the swap on your demo app. Recheck the production hostname after promotion and after a swap back; verify that the expected version and responses are actually restored. Review Azure’s slot documentation before applying this pattern to an app with state or database changes.
 
-Keep the workflow’s explicit `./ProductCatalog.Api.csproj` arguments in the build and publish commands. The repository root contains both a solution and a project; naming the project avoids MSBuild ambiguity.
+The [sample GitHub Actions run](https://github.com/trevoirwilliams/azure-for-net-developers-app-service-demo/actions/runs/47876667859) records a successful **build and staging deployment**, not a successful health check, swap, or rollback.
 
 ## Microsoft Learn
 
+- [Set up and swap deployment slots](https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots)
 - [Deploy to App Service with GitHub Actions](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions)
-- [Configure ASP.NET Core on Azure App Service](https://learn.microsoft.com/en-us/azure/app-service/configure-language-dotnetcore)
-- [Enable App Service diagnostic logging](https://learn.microsoft.com/en-us/azure/app-service/troubleshoot-diagnostic-logs)
+- [How App Service Health check works](https://learn.microsoft.com/en-us/azure/app-service/monitor-instances-health-check)
 
 ## Course checkpoints
 
