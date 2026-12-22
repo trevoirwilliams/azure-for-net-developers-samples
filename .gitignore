@@ -426,3 +426,28 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Product Catalog sample safeguards
+# Build output
+**/bin/
+**/obj/
+publish/
+artifacts/
+*.zip
+
+# IDE and user files
+.vs/
+.idea/
+*.user
+*.suo
+*.sln.docstates
+
+# Publishing credentials
+**/PublishProfiles/
+*.pubxml
+*.publishsettings
+
+# Local overrides and credentials
+.env
+.env.*
+appsettings.Local.json
