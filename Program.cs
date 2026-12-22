@@ -1,9 +1,9 @@
-using ProductCatalog.Api.Models;
+using ProductCatalog.Data.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-const string releaseVersion = "1.1.0";
+const string releaseVersion = "1.2.0";
 
 Product[] products =
 [
