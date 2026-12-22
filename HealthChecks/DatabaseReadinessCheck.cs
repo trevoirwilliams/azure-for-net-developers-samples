@@ -22,8 +22,11 @@ public sealed class DatabaseReadinessCheck : IHealthCheck
 
         try
         {
-            await dbContext.Database.CanConnectAsync(timeout.Token);
-            return HealthCheckResult.Healthy();
+            var canConnect = await dbContext.Database.CanConnectAsync(timeout.Token);
+
+            return canConnect
+                ? HealthCheckResult.Healthy()
+                : HealthCheckResult.Unhealthy();
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested)
         {
