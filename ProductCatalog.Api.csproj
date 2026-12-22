@@ -4,6 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <DefaultItemExcludes>$(DefaultItemExcludes);ProductCatalog.Data/**</DefaultItemExcludes>
+    <UserSecretsId>382cdec4-a161-47d5-9668-ef82f88b70e2</UserSecretsId>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="ProductCatalog.Data/**/*.cs" />

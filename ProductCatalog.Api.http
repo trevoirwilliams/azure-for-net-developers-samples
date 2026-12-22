@@ -1,14 +1,72 @@
 @host = http://localhost:5080
 
-GET {{host}}/api/products
-Accept: application/json
-
-###
-
+### Application information
 GET {{host}}/api/info
 Accept: application/json
 
-###
+### Liveness
+GET {{host}}/health/live
+Accept: application/json
 
+### Database readiness
 GET {{host}}/health
+Accept: application/json
+
+### Get all products
+GET {{host}}/api/products
+Accept: application/json
+
+### Get one product
+GET {{host}}/api/products/1
+Accept: application/json
+
+### Create a product
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "category": "Testing",
+  "price": 12.50,
+  "isAvailable": true
+}
+
+### Create with validation error
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "category": "Testing",
+  "price": -1,
+  "isAvailable": null
+}
+
+### Update a product
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse Updated",
+  "category": "Accessories",
+  "price": 26.99,
+  "isAvailable": true
+}
+
+### Update with validation error
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Invalid",
+  "category": "Accessories",
+  "price": 1.001,
+  "isAvailable": true
+}
+
+### Delete a product
+DELETE {{host}}/api/products/6
+
+### Missing product
+GET {{host}}/api/products/999
 Accept: application/json
