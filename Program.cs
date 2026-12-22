@@ -33,6 +33,6 @@ app.MapGet("/api/info", (IConfiguration configuration, IWebHostEnvironment envir
         environment = environment.EnvironmentName
     }));
 
-app.MapGet("/health", () => Results.InternalServerError(new { status = "NOT AVAILABLE" }));
+app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
 
 app.Run();
