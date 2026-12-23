@@ -36,7 +36,6 @@ jobs:
           path: ${{ runner.temp }}/publish
 
   deploy:
-    if: ${{ vars.AZURE_DEPLOY_ENABLED == 'true' && vars.AZURE_WEBAPP_NAME != '' }}
     runs-on: ubuntu-latest
     needs: build
     environment: azure-sql-demo
