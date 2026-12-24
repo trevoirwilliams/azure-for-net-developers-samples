@@ -63,4 +63,28 @@ jobs:
           app-name: 'product-catalog-api'
           slot-name: 'Production'
           package: .
-          
+      
+      - name: Configure Azure SQL connection
+        env:
+          SQL_CONNECTION: ${{ secrets.PRODUCT_CATALOG_CONNECTION }}
+          APP_NAME: ${{ vars.AZURE_WEBAPP_NAME }}
+          RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -n "$SQL_CONNECTION"
+
+          settings_file=$(mktemp)
+          trap 'rm -f "$settings_file"' EXIT
+
+          jq -n '{
+            "ConnectionStrings__ProductCatalogConnection":
+              env.SQL_CONNECTION
+          }' > "$settings_file"
+
+          az webapp config appsettings set \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "$APP_NAME" \
+            --settings @"$settings_file" \
+            --output none
