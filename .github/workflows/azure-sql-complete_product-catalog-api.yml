@@ -38,7 +38,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     needs: build
-    environment: azure-sql-demo
     permissions:
       id-token: write #This is required for requesting the JWT
       contents: read #This is required for actions/checkout
@@ -52,9 +51,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZURE_CLIENT_ID }}
-          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
-          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          client-id: "ce3fb573-2bd2-448b-a0ba-d9d9477706c1"
+          tenant-id: "9584ea77-7ce5-4acd-9ce8-dff81c8d0f84"
+          subscription-id: "20fc16a9-501e-4e12-9ae6-1e10bfb567a4"
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
